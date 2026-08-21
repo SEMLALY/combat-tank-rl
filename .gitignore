@@ -1,0 +1,27 @@
+# Local environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.git-local/
+
+# Experiment tracking and generated media
+wandb/
+*.log
+*.mp4
+
+# Training outputs and archived experiments
+checkpoints*/
+experimental/
+overnight_*/
+training_blue*/
+training_mixed/
+training_shaped_league/
+training_v2/
+training_v3/
+training_v3_selfplay/
+
+# Model checkpoints are generated artifacts. The tournament model is retained.
+*.pt
+!submission/model.pt
