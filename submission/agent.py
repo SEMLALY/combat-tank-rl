@@ -3,9 +3,29 @@
 from pathlib import Path
 
 import numpy as np
+import supersuit as ss
 import torch
 import torch.nn as nn
+from pettingzoo.atari import combat_tank_v2
 from torch.distributions import Categorical
+
+
+def create_environment():
+    """Reproduce the observation pipeline used by the training script."""
+    env = combat_tank_v2.parallel_env(
+        render_mode="human",
+        has_maze=True,
+        is_invisible=False,
+        billiard_hit=False,
+    )
+    env = ss.max_observation_v0(env, 2)
+    env = ss.frame_skip_v0(env, 4)
+    env = ss.clip_reward_v0(env, lower_bound=-1, upper_bound=1)
+    env = ss.color_reduction_v0(env, mode="B")
+    env = ss.resize_v1(env, x_size=84, y_size=84)
+    env = ss.frame_stack_v1(env, 4)
+    env = ss.agent_indicator_v0(env, type_only=False)
+    return env
 
 
 class _Policy(nn.Module):
